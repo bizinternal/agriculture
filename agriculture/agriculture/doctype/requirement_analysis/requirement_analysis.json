@@ -1,0 +1,324 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "RA-.YYYY.-.####",
+ "creation": "2026-02-26 17:01:39.768158",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "farmer_section",
+  "farmer_member",
+  "farmer_name",
+  "col1",
+  "analysis_date",
+  "season",
+  "crop_section",
+  "crop",
+  "land_area",
+  "col2",
+  "expected_yield",
+  "total_expected_yield",
+  "soil_type",
+  "irrigation_available",
+  "input_section",
+  "seeds_required",
+  "fertilizer_required",
+  "pesticide_required",
+  "col3",
+  "seeds_cost",
+  "fertilizer_cost",
+  "pesticide_cost",
+  "labour_cost",
+  "total_input_cost",
+  "revenue_section",
+  "market_price_per_qtl",
+  "expected_revenue",
+  "col4",
+  "expected_profit",
+  "profit_margin",
+  "approval_section",
+  "status",
+  "approved_by",
+  "col5",
+  "approval_date",
+  "rejection_reason",
+  "analyst_notes",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "farmer_section",
+   "fieldtype": "Section Break",
+   "label": "Farmer Information"
+  },
+  {
+   "fieldname": "farmer_member",
+   "fieldtype": "Link",
+   "label": "Farmer Member",
+   "options": "Farmer Member",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "farmer_member.member_name",
+   "fieldname": "farmer_name",
+   "fieldtype": "Data",
+   "label": "Farmer Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "analysis_date",
+   "fieldtype": "Date",
+   "label": "Analysis Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "season",
+   "fieldtype": "Select",
+   "label": "Season",
+   "options": "\nKharif\nRabi\nZaid\nYear Round"
+  },
+  {
+   "fieldname": "crop_section",
+   "fieldtype": "Section Break",
+   "label": "Crop Planning"
+  },
+  {
+   "fieldname": "crop",
+   "fieldtype": "Link",
+   "label": "Crop",
+   "options": "Crop",
+   "reqd": 1
+  },
+  {
+   "fieldname": "land_area",
+   "fieldtype": "Float",
+   "label": "Land Area (Acres)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expected_yield",
+   "fieldtype": "Float",
+   "label": "Expected Yield (Qtl/Acre)"
+  },
+  {
+   "fieldname": "total_expected_yield",
+   "fieldtype": "Float",
+   "label": "Total Expected Yield (Qtl)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "soil_type",
+   "fieldtype": "Select",
+   "label": "Soil Type",
+   "options": "\nBlack\nRed\nAlluvial\nLateral\nSandy\nLoam"
+  },
+  {
+   "default": "0",
+   "fieldname": "irrigation_available",
+   "fieldtype": "Check",
+   "label": "Irrigation Available"
+  },
+  {
+   "fieldname": "input_section",
+   "fieldtype": "Section Break",
+   "label": "Input Requirements"
+  },
+  {
+   "fieldname": "seeds_required",
+   "fieldtype": "Float",
+   "label": "Seeds Required (Kg)"
+  },
+  {
+   "fieldname": "fertilizer_required",
+   "fieldtype": "Float",
+   "label": "Fertilizer Required (Kg)"
+  },
+  {
+   "fieldname": "pesticide_required",
+   "fieldtype": "Float",
+   "label": "Pesticide Required (Ltr)"
+  },
+  {
+   "fieldname": "col3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "seeds_cost",
+   "fieldtype": "Currency",
+   "label": "Seeds Cost"
+  },
+  {
+   "fieldname": "fertilizer_cost",
+   "fieldtype": "Currency",
+   "label": "Fertilizer Cost"
+  },
+  {
+   "fieldname": "pesticide_cost",
+   "fieldtype": "Currency",
+   "label": "Pesticide Cost"
+  },
+  {
+   "fieldname": "labour_cost",
+   "fieldtype": "Currency",
+   "label": "Labour Cost"
+  },
+  {
+   "fieldname": "total_input_cost",
+   "fieldtype": "Currency",
+   "label": "Total Input Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "revenue_section",
+   "fieldtype": "Section Break",
+   "label": "Revenue Projection"
+  },
+  {
+   "fieldname": "market_price_per_qtl",
+   "fieldtype": "Currency",
+   "label": "Market Price per Quintal"
+  },
+  {
+   "fieldname": "expected_revenue",
+   "fieldtype": "Currency",
+   "label": "Expected Revenue",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expected_profit",
+   "fieldtype": "Currency",
+   "label": "Expected Profit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "profit_margin",
+   "fieldtype": "Percent",
+   "label": "Profit Margin %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approval_section",
+   "fieldtype": "Section Break",
+   "label": "Approval"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nSubmitted\nApproved\nRejected",
+   "reqd": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User"
+  },
+  {
+   "fieldname": "col5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approval_date",
+   "fieldtype": "Date",
+   "label": "Approval Date"
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Text",
+   "label": "Rejection Reason"
+  },
+  {
+   "fieldname": "analyst_notes",
+   "fieldtype": "Text Editor",
+   "label": "Analyst Notes"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Requirement Analysis",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-02-26 17:01:39.768158",
+ "modified_by": "Administrator",
+ "module": "Agriculture",
+ "name": "Requirement Analysis",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agriculture Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agriculture User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "farmer_member,farmer_name,status,crop",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "farmer_member",
+ "track_changes": 1
+}
